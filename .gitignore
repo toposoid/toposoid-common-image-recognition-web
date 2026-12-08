@@ -168,3 +168,4 @@ logs/*
 docker-compose-dev.yml
 pyproject.toml
 uv.lock
+*.pem

@@ -18,19 +18,14 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
 from typing import Optional
-#import yaml
 import traceback
-from middleware import ErrorHandlingMiddleware
+#from middleware import ErrorHandlingMiddleware
 from ToposoidCommon.model import TransversalState, StatusInfo, SingleImage, FeatureVector
 from VitUtils import VitUtils
 from MobileVitUtils import MobileVitUtils
-
+from ToposoidCommon.ErrorHandlingMiddleware import ErrorHandlingMiddleware
 
 import os
-#from logging import config
-#config.dictConfig(yaml.load(open("logging.yml", encoding="utf-8").read(), Loader=yaml.SafeLoader))
-#import logging
-#LOG = logging.getLogger(__name__)
 import ToposoidCommon as tc
 LOG = tc.LogUtils(__name__)
 
