@@ -11,23 +11,28 @@ This microservice is responsible for vectorizing data for image recognition. out
 ## Dependency in toposoid Project
 
 ## Requirements
-* Docker version 20.10.x, or later
-* docker-compose version 1.22.x
+* Docker version 29.4.x, or later
+* docker-compose version 5.1.x
 
 ## Recommended Environment For Standalone
-* Required: at least 5.65G of HDD(Docker Image Size)
+* Required: at least 4.75G of HDD(Docker Image Size)
 
 ## Setup For Standalone
 ```bssh
-docker-compose up
+docker compose up
 ```
 
 The first startup takes a long time until docker pull finishes.
 ## Usage
+- Execute the following on the Docker host.
 ```bash
 curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{"url": "http://images.cocodataset.org/val2017/000000039769.jpg"}' http://localhost:9013/getFeatureVector
 ```
 * ref. http://localhost:9013/docs
+
+## Output
+```json
+```
 
 ## Note
 * This microservice uses 9013 as the default port.
