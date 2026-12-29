@@ -3,10 +3,7 @@ This is a WEB API that works as a microservice within the Toposoid project.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 This microservice is responsible for vectorizing data for image recognition. outputs the result in JSON.
 
-[![Test And Build](https://github.com/toposoid/toposoid-common-image-recognition-web/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-common-image-recognition-web/actions/workflows/action.yml)
-
-<img width="1158" src="https://github.com/toposoid/toposoid-common-image-recognition-web/assets/82787843/2a7d1dd1-7ce9-4832-bb67-f171164b5c6a">
-
+[![.github/workflows/action-main.yml](https://github.com/toposoid/toposoid-common-image-recognition-web/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-common-image-recognition-web/actions/workflows/action-main.yml)
 
 ## Dependency in toposoid Project
 
@@ -26,7 +23,7 @@ The first startup takes a long time until docker pull finishes.
 ## Usage
 - Execute the following on the Docker host.
 ```bash
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-common-image-recognition-web/ {print $1}') bash -c "cd /app/toposoid-common-image-recognition-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{"url": "http://images.cocodataset.org/val2017/000000039769.jpg"}' http://localhost:9013/getFeatureVector
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-common-image-recognition-web/ {print $1}') bash -c "cd /app/toposoid-common-image-recognition-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{"url": "http://images.cocodataset.org/val2017/000000039769.jpg"}' http://localhost:9013/getFeatureVector
 ```
 * ref. http://localhost:9013/docs
 
