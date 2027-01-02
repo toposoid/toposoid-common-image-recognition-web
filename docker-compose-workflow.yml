@@ -1,20 +1,20 @@
 version: '3'
 services:
   toposoid-common-image-recognition-web:
-    image: toposoid-common-image-recognition-web:0.7-SNAPSHOT
+    image: toposoid-common-image-recognition-web:0.7
     tty: true
     environment:
       - TOPOSOID_IMAGE_RECOGNITION_VIT_MODEL=google/vit-base-patch16-224
       - TOPOSOID_IMAGE_RECOGNITION_MOBILE_VIT_MODEL=apple/mobilevit-small
       - TOPOSOID_IMAGE_RECOGNITION_MOBILE_VIT_USE=1
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9013:9013
     depends_on:
       - data-accessor-redis-web
     volumes:
-      - keyshare:/tmp/share    
+      - keyshare:/tmp/share
 
   redis:
     #restart: always
@@ -23,7 +23,7 @@ services:
       - "6379:6379"
 
   data-accessor-redis-web:
-    image: toposoid/data-accessor-redis-web:0.7-SNAPSHOT
+    image: toposoid/data-accessor-redis-web:0.7
     environment:
       - PRIVATE_IP_ADDRESS=data-accessor-redis-web
       - TOPOSOID_IN_MEMORY_DB_HOST=redis
@@ -34,6 +34,6 @@ services:
     depends_on:
       - redis
     volumes:
-      - keyshare:/tmp/share      
+      - keyshare:/tmp/share
 volumes:
   keyshare:
